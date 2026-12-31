@@ -1,5 +1,13 @@
 <?php
 include 'koneksi.php';
+
+$row = [
+    'id' => '',
+    'nim' => '',
+    'nama' => '',
+    'jurusan' => ''
+];
+
 // kita ingin mengupdate data mahasiswa dengan id = 1
 if ($_SERVER['REQUEST_METHOD'] == 'POST'){
     $id     = $_POST['id'];

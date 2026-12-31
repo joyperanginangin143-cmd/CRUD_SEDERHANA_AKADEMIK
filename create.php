@@ -1,7 +1,7 @@
 <?php
 include 'koneksi.php';
 $nim     = htmlspecialchars($_POST['nim']);
-$nama    = htmlspecialchars($_POST['nama']);
+$nama    = htmlspecialchars($_POST['nm']);
 $jurusan = htmlspecialchars($_POST['jurus']);
 $query = "INSERT INTO data_mahasiswa (nim, nama, jurusan) 
           VALUES ('$nim', '$nama', '$jurusan')";
@@ -14,3 +14,4 @@ if ($koneksiQuery){
     echo "Error eksekusi query: " . mysqli_error($koneksi);
 }
 ?>
+
