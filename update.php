@@ -24,26 +24,15 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST'){
             $koneksiQuery = mysqli_query($koneksi, $query);
             $row = mysqli_fetch_assoc($koneksiQuery);
             // mengambil satu baris dari kueri database dan mengubahnya jadi array asosiatif
+            if(!$row){
+                echo "Data tidak ditemukan";
+            }
         }else{
             header("Location : read.php");
+            exit();
         }
 }
 
-// Jika diakses dari tombol Update di halaman tampil.php (metode GET)
-if(isset($_GET['id'])){
-    $id = $_GET['id'];
-    $query = "SELECT * FROM data_mahasiswa WHERE id = '$id'";
-    $koneksiQuery = mysqli_query($koneksi, $query);
-    if($koneksiQuery){
-        $row = mysqli_fetch_assoc($koneksiQuery);
-    }else{
-        echo "Data ridak ditemukan";
-        exit();
-    }
-}else{
-    header("Location : read.php");
-    exit();
-}
 ?>
 <!DOCTYPE html>
 <html lang="en">
