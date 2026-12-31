@@ -1,7 +1,7 @@
 <?php
 include 'koneksi.php';
-$nim     = htmlspecialchars($_POST['nm']);
-$nama    = htmlspecialchars($_POST['nim']);
+$nim     = htmlspecialchars($_POST['nim']);
+$nama    = htmlspecialchars($_POST['nama']);
 $jurusan = htmlspecialchars($_POST['jurus']);
 $query = "INSERT INTO data_mahasiswa (nim, nama, jurusan) 
           VALUES ('$nim', '$nama', '$jurusan')";
